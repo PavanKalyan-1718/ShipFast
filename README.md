@@ -14,7 +14,9 @@ python3 -m unittest discover -s tests -v
 
 ## Verified evidence
 
-3 tests passed covering retry safety, insufficient stock rollback, and conflicting idempotency keys. No payment provider or load benchmark used.
+Run `python3 demo.py` for a reproducible local report. The demo performs real local operations, not cloud deployment or production benchmarking.
+
+4 tests passed covering retry safety, insufficient stock rollback, conflicting idempotency keys, and two concurrent buyers competing for the last item. No payment provider or load benchmark used.
 
 ## Architecture and decisions
 
