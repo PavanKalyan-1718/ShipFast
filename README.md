@@ -1,0 +1,31 @@
+# ShipFast
+
+Keep inventory, orders, and outgoing events consistent under retries.
+
+**Status: tested local core, not the complete production system described in the brief.**
+
+![Implemented architecture](architecture.svg)
+
+## Run and verify
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+## Verified evidence
+
+3 tests passed covering retry safety, insufficient stock rollback, and conflicting idempotency keys. No payment provider or load benchmark used.
+
+## Architecture and decisions
+
+Order request → Idempotency check → Inventory transaction → Order record → Durable outbox.
+
+The small local core isolates correctness invariants before introducing network services. Tests run without cloud accounts or credentials. All sample inputs are synthetic; employer/client code and data are excluded. This repository is an independent portfolio project, not evidence of past employer deployment.
+
+## Scope still to build
+
+Java/Python microservices, REST contracts, React UI, Kafka publishing, Redis/document store, Kubernetes, k6, and production telemetry are not implemented. Outbox delivery worker is not implemented.
+
+## Next engineering milestone
+
+Add integration tests and realistic failure injection before introducing the distributed components above. Keep benchmark inputs, hardware, methodology, and raw output with any future performance claim. Do not replace missing measurements with target numbers.
